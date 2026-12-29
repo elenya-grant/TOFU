@@ -25,7 +25,7 @@ module load cray-mpich/8.1.28
 # Added the echo below and commented out the 3 lines above
 echo "$CRAY_MPICH_DIR" 
 module load conda
-conda activate /home/dbernal/.conda-envs/tofu
+conda activate /scratch/dpotere/tofu
 export LD_LIBRARY_PATH=/opt/cray/libfabric/1.15.2.0/lib64:$CRAY_MPICH_DIR/lib:$LD_LIBRARY_PATH
 export TMPDIR=/tmp/scratch_tofu_$$
 mkdir -p "$TMPDIR"
