@@ -10,7 +10,7 @@ from tofu.site_resource_analysis.filter_sitelist_for_conus import  get_conus_sit
 _gid_run_cfg = load_yaml(os.path.join(str(INPUT_DIR), "site_resource_analysis", "run_config.yaml"))["gid_run"]
 
 sitelist_dir = "/projects/iedo00onsite/onsite-energy-analysis/data/pnnl_parcel_land_coverage_data/updated_10_7_2026"
-manuf_sites = get_conus_sitelist(data_folder=sitelist_dir,sitelist_data_filename="wind_usable_area_by_turbine_class_parcel_10_6_26.csv")
+manuf_sites = get_conus_sitelist(data_folder=sitelist_dir,sitelist_data_filename="wind_rerun_facilities_2026_12_14_augmented.csv")
 manuf_sites = manuf_sites[manuf_sites["flag_below_1ac"]==False]
 manuf_site_ids = manuf_sites["PARCEL_LID"].to_list()
 

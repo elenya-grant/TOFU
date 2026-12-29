@@ -23,7 +23,7 @@ def _validate_data_folder(data_folder):
 # Wind usable area is now supplied per turbine class with reV setbacks already applied, so the
 # setback is NOT re-applied here (that would double-count it). The setback calculation uses a
 # zeroed turbine config while the real turbine_config.yaml still drives spacing and rated power.
-def filter_sitelist_for_wind_turbines(layout_str:str,wind_area_data_filename = "wind_usable_area_by_turbine_class_parcel_10_6_26.csv",data_folder="/projects/iedo00onsite/onsite-energy-analysis/data/pnnl_parcel_land_coverage_data/updated_10_7_2026",conus_only=False):
+def filter_sitelist_for_wind_turbines(layout_str:str,wind_area_data_filename = "wind_rerun_facilities_2026_12_14_augmented.csv",data_folder="/projects/iedo00onsite/onsite-energy-analysis/data/pnnl_parcel_land_coverage_data/updated_10_7_2026",conus_only=False):
     """_summary_
 
     Args:
