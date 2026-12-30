@@ -11,6 +11,9 @@ tofu/wind_resource/__pycache__/
 data/*.csv
 data/*.xlsx
 
+# Ignore all .out files
+*.out
+
 # Ignore the output files in results folder
 results/
 results_tech_potential/
