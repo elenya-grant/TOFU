@@ -13,3 +13,4 @@ data/*.xlsx
 
 # Ignore the output files in results folder
 results/
+results_tech_potential/
