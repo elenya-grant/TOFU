@@ -12,7 +12,7 @@ _gid_run_cfg = load_yaml(os.path.join(str(INPUT_DIR), "site_resource_analysis", 
 sitelist_dir = "/projects/iedo00onsite/onsite-energy-analysis/data/pnnl_parcel_land_coverage_data/updated_10_7_2026"
 manuf_sites = get_conus_sitelist(data_folder=sitelist_dir,sitelist_data_filename="wind_rerun_facilities_2026_12_14_augmented.csv")
 manuf_sites = manuf_sites[manuf_sites["flag_below_1ac"]==False]
-manuf_site_ids = manuf_sites["PARCEL_LID"].to_list()
+manuf_site_ids = manuf_sites["obs_id"].to_list()
 
 layout = "3x7"
 wind_sitelist_dir = os.path.join(str(OUTPUT_DIR),"wind_siting_analysis")
