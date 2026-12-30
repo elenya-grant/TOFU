@@ -11,14 +11,15 @@
 
 set -e  # exit on any error
 
-module purge
+module reset
 
 # ============================================================
 # Environment setup
 # ============================================================
 #module load gcc/12.2.0
+module load cpe-stack/25.03
 module load PrgEnv-gnu
-module load cray-mpich/8.1.28
+module load cray-mpich/8.1.32
 #module load cray-hdf5/1.12.2.1
 #module load cray-netcdf/4.9.0.1
 #module load wrf/4.2.2-cray
@@ -26,7 +27,7 @@ module load cray-mpich/8.1.28
 echo "$CRAY_MPICH_DIR" 
 module load conda
 conda activate /scratch/dpotere/tofu
-export LD_LIBRARY_PATH=/opt/cray/libfabric/1.15.2.0/lib64:$CRAY_MPICH_DIR/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/opt/cray/libfabric/1.22.0/lib64:$CRAY_MPICH_DIR/lib-abi-mpich:$LD_LIBRARY_PATH
 export TMPDIR=/tmp/scratch_tofu_$$
 mkdir -p "$TMPDIR"
 

@@ -8,13 +8,15 @@
 #SBATCH --account=iedo00onsite
 #SBATCH --mail-user dbernal@nlr.gov
 #SBATCH --mail-type BEGIN,END,FAIL
-module purge
+module reset
+module load cpe-stack/25.03
+module load PrgEnv-gnu
+module load cray-mpich/8.1.32
 module load conda
 conda activate /home/dbernal/.conda-envs/tofu
-module load cray-mpich
 export TMPDIR=/scratch/egrant/sc_tmp/
 
-export LD_LIBRARY_PATH=/opt/cray/libfabric/1.15.2.0/lib64:$CRAY_MPICH_DIR/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/opt/cray/libfabric/1.22.0/lib64:$CRAY_MPICH_DIR/lib-abi-mpich:$LD_LIBRARY_PATH
 export TMPDIR=/tmp/scratch_tofu_$$
 mkdir -p "$TMPDIR"
 
