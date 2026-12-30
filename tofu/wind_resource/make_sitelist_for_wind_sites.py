@@ -36,16 +36,18 @@ gid_unique_cols = [k for k in site_gids.columns.to_list() if k not in manuf_site
 
 common_ids = sorted(
     set(manuf_site_ids)
-    & set(best_turb_per_site["PARCEL_LID"])
-    & set(site_gids["PARCEL_LID"])
+    & set(best_turb_per_site["obs_id"])
+    & set(site_gids["obs_id"])
 )
 n_dropped = len(set(manuf_site_ids)) - len(common_ids)
+dropped_ids = sorted(set(manuf_site_ids) - set(common_ids))
 if n_dropped:
-    print(f"WARNING: {n_dropped} PARCEL_LIDs from manuf_sites not found in turbine or GID data — skipping them.")
+    print(f"WARNING: {n_dropped} obs_ids from manuf_sites not found in turbine or GID data — skipping them.")
+    print("WARNING: dropped following obs_ids", dropped_ids)
 
-t1 = best_turb_per_site.set_index(keys=["PARCEL_LID"]).loc[common_ids][turb_unique_cols]
-t2 = site_gids.set_index(keys=["PARCEL_LID"]).loc[common_ids][gid_unique_cols]
-final_df = pd.concat([manuf_sites.set_index(keys=["PARCEL_LID"]).loc[common_ids],t1,t2],axis=1)
+t1 = best_turb_per_site.set_index(keys=["obs_id"]).loc[common_ids][turb_unique_cols]
+t2 = site_gids.set_index(keys=["obs_id"]).loc[common_ids][gid_unique_cols]
+final_df = pd.concat([manuf_sites.set_index(keys=["obs_id"]).loc[common_ids],t1,t2],axis=1)
 
 final_df["hub_height"] = None
 for turbine,hub_height in turbine_to_hubht.items():
@@ -87,14 +89,20 @@ sorted_unique_cols = [k for k in sorted_df.columns.to_list() if k not in manuf_s
 # Intersect with manuf_sites and site_gids
 sorted_common_ids = sorted(
     set(manuf_site_ids)
-    & set(sorted_df["PARCEL_LID"])
-    & set(site_gids["PARCEL_LID"])
+    & set(sorted_df["obs_id"])
+    & set(site_gids["obs_id"])
 )
 
-s1 = sorted_df.set_index(keys=["PARCEL_LID"]).loc[sorted_common_ids][sorted_unique_cols]
-s2 = site_gids.set_index(keys=["PARCEL_LID"]).loc[sorted_common_ids][gid_unique_cols]
+n_dropped = len(set(manuf_site_ids)) - len(sorted_common_ids)
+dropped_ids = sorted(set(manuf_site_ids) - set(sorted_common_ids))
+if n_dropped:
+    print(f"WARNING: {n_dropped} obs_ids from manuf_sites not found in sorted turbine or GID data — skipping them.")
+    print("WARNING: dropped following obs_ids", dropped_ids)
+
+s1 = sorted_df.set_index(keys=["obs_id"]).loc[sorted_common_ids][sorted_unique_cols]
+s2 = site_gids.set_index(keys=["obs_id"]).loc[sorted_common_ids][gid_unique_cols]
 wind_site_list_df = pd.concat(
-    [manuf_sites.set_index(keys=["PARCEL_LID"]).loc[sorted_common_ids], s1, s2],
+    [manuf_sites.set_index(keys=["obs_id"]).loc[sorted_common_ids], s1, s2],
     axis=1,
 )
 wind_site_list_df["WTK gid"] = wind_site_list_df["WTK gid"].astype(int)
