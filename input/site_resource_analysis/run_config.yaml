@@ -4,7 +4,7 @@ gid_run:
   unique_gid_list: "unique_gid_list.pkl"
 sitelist:
   directory: "/projects/iedo00onsite/onsite-energy-analysis/data/pnnl_parcel_land_coverage_data/updated_10_7_2026"
-  filename: "wind_rerun_facilities_2026_12_14_augmented.csv"
+  filename: "wind_rerun_facilities_2026_12_14_augmented_v2.csv"
 resource_runs:
   unique_gid_filename:
 resource_data:

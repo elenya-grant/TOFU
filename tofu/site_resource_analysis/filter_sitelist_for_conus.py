@@ -19,7 +19,7 @@ def _validate_data_folder(data_folder):
             f"data_folder override '{data_folder}' must resolve under '{_ALLOWED_DATA_ROOT}'"
         )
 
-def get_conus_sitelist(data_folder = "/projects/iedo00onsite/onsite-energy-analysis/data/pnnl_parcel_land_coverage_data/updated_10_7_2026",sitelist_data_filename = "wind_rerun_facilities_2026_12_14_augmented.csv"):
+def get_conus_sitelist(data_folder = "/projects/iedo00onsite/onsite-energy-analysis/data/pnnl_parcel_land_coverage_data/updated_10_7_2026",sitelist_data_filename = "wind_rerun_facilities_2026_12_14_augmented_v2.csv"):
     non_conus = ['HI','VI','MP','GU','AK','AS','PR']
 
     _validate_data_folder(data_folder)

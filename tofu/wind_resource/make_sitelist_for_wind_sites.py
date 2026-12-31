@@ -10,7 +10,7 @@ from tofu.site_resource_analysis.filter_sitelist_for_conus import  get_conus_sit
 _gid_run_cfg = load_yaml(os.path.join(str(INPUT_DIR), "site_resource_analysis", "run_config.yaml"))["gid_run"]
 
 sitelist_dir = "/projects/iedo00onsite/onsite-energy-analysis/data/pnnl_parcel_land_coverage_data/updated_10_7_2026"
-manuf_sites = get_conus_sitelist(data_folder=sitelist_dir,sitelist_data_filename="wind_rerun_facilities_2026_12_14_augmented.csv")
+manuf_sites = get_conus_sitelist(data_folder=sitelist_dir,sitelist_data_filename="wind_rerun_facilities_2026_12_14_augmented_v2.csv")
 manuf_sites = manuf_sites[manuf_sites["flag_below_1ac"]==False]
 manuf_site_ids = manuf_sites["obs_id"].to_list()
 
@@ -67,7 +67,12 @@ for turbine_name, hh in turbine_to_hubht.items():
     col_name = f"hub_height_{int(hh)}"
     final_df[col_name] = int(hh)
 
-final_df = final_df.drop_duplicates()
+final_df = (
+    final_df
+    .reset_index()
+    .drop_duplicates()
+    .set_index("obs_id")
+)
 final_data_fname = f"wind_sites_for_resource_download_{layout}.pkl"
 final_data_dir = os.path.join(str(OUTPUT_DIR),os.path.dirname(__file__).split("/")[-1])
 check_create_folder(final_data_dir)
@@ -106,7 +111,12 @@ wind_site_list_df = pd.concat(
     axis=1,
 )
 wind_site_list_df["WTK gid"] = wind_site_list_df["WTK gid"].astype(int)
-wind_site_list_df = wind_site_list_df.drop_duplicates()
+wind_site_list_df = (
+    wind_site_list_df
+    .reset_index()
+    .drop_duplicates()
+    .set_index("obs_id")
+)
 
 wind_site_list_fname = f"wind_site_list_{layout}_spacing.csv"
 wind_site_list_fpath = os.path.join(final_data_dir, wind_site_list_fname)

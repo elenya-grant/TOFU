@@ -14,7 +14,7 @@ c_spacings = [d[1] for d in turbine_layout_dspacing_cases]
 run_filtering = True
 if run_filtering:
     for layout_str in layout_types:
-        filter_sitelist_for_wind_turbines(layout_str,wind_area_data_filename="wind_rerun_facilities_2026_12_14_augmented.csv")
+        filter_sitelist_for_wind_turbines(layout_str,wind_area_data_filename="wind_rerun_facilities_2026_12_14_augmented_v2.csv")
 
 output_dir = os.path.join(str(OUTPUT_DIR),os.path.dirname(__file__).split("/")[-1])
 # all sites

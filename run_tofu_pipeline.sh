@@ -4,7 +4,7 @@
 #SBATCH --partition=standard
 #SBATCH --nodes=4
 #SBATCH --ntasks-per-node=52
-#SBATCH --time=8:00:00
+#SBATCH --time=4:00:00
 #SBATCH --account=iedo00onsite
 #SBATCH --mail-user dbernal@nlr.gov,korbaga.woldekidan@nlr.gov,dakota.ramos@nlr.gov
 #SBATCH --mail-type BEGIN,END,FAIL
